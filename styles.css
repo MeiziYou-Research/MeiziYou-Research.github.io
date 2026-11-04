@@ -1,4 +1,4 @@
-/* Meizi You | Website V1.7 - one coherent Montserrat typographic system */
+/* Meizi You | Website V2.9 - one coherent Montserrat typographic system */
 :root {
   --ink: #151515; --meta: #515151; --muted: #666666;
   --accent: #1D4F91; --line: #E8E8E8; --paper: #FFFFFF;
@@ -115,12 +115,41 @@ main,footer { max-width:975px; margin:0 auto; }
 .link-strip a { font-weight:500; font-size:12.5px; }
 footer { display:flex; justify-content:space-between; gap:18px; color:var(--muted); font-size:12.5px; padding:15px 0 35px; }
 
-.figure-modal { background:white; border:0; padding:36px 20px 19px; max-width:96vw; max-height:93vh; box-shadow:0 20px 70px rgba(0,0,0,.2); }
-.figure-modal::backdrop { background:rgba(10,20,30,.72); }
-.figure-modal figure { margin:0; }
-.figure-modal img { max-height:74vh; max-width:90vw; object-fit:contain; }
-.figure-modal figcaption { color:var(--meta); font-size:12.5px; padding-top:7px; }
-.modal-close { position:absolute; right:10px; top:5px; border:0; background:none; font-size:26px; cursor:pointer; }
+/* The enlarged image is the entire viewer: no white panel, border, padding or caption. */
+.figure-modal {
+  background:transparent; border:0; padding:0; box-shadow:none;
+  max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px);
+  overflow:visible; color:white;
+}
+.figure-modal::backdrop { background:rgba(8,14,24,.86); }
+.figure-modal figure { display:block; margin:0; padding:0; border:0; background:transparent; line-height:0; }
+.figure-modal img {
+  display:block; width:auto; height:auto;
+  max-width:min(94vw,1400px); max-height:calc(100dvh - 32px);
+  object-fit:contain; border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+.figure-modal .modal-close,
+.figure-modal .figure-gallery-button {
+  position:absolute; z-index:2; display:grid; place-items:center;
+  width:38px; height:38px; padding:0;
+  border:1px solid rgba(255,255,255,.22); border-radius:50%;
+  background:rgba(12,22,35,.74); color:#fff;
+  line-height:1; font-family:Arial,sans-serif; cursor:pointer;
+  transition:background .15s ease;
+}
+.figure-modal .modal-close:hover,
+.figure-modal .figure-gallery-button:hover { background:rgba(12,22,35,.94); }
+.figure-modal .modal-close { right:9px; top:9px; font-size:25px; }
+.figure-modal .figure-gallery-button { top:50%; transform:translateY(-50%); font-size:31px; }
+.figure-modal .figure-gallery-prev { left:9px; }
+.figure-modal .figure-gallery-next { right:9px; }
+.figure-modal .figure-gallery-button[hidden] { display:none; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:640px) {
+  .figure-modal .modal-close, .figure-modal .figure-gallery-button { width:34px; height:34px; }
+  .figure-modal .figure-gallery-prev { left:5px; }
+  .figure-modal .figure-gallery-next { right:5px; }
+}
 
 @media (max-width:1150px) {
  .layout { grid-template-columns:190px minmax(0,1fr); }
@@ -136,6 +165,9 @@ footer { display:flex; justify-content:space-between; gap:18px; color:var(--mute
  .portrait { grid-row:1/3; width:94px; height:110px; }
  .sidebar-name { grid-column:2; text-align:left; margin:0; font-size:18px; justify-self:start; }
  .profile-links { grid-column:2; grid-row:2; width:auto; margin:7px 0 0; justify-content:flex-start; }
+ .sidebar-oracle { grid-column:2; grid-row:3; justify-self:start; width:auto; margin-top:6px; }
+ .sidebar-oracle .cat-oracle-trigger { margin-top:7px; }
+ .profile-inner { grid-template-rows:auto auto auto; }
  .page { padding:0 32px; }
  .series>summary { grid-template-columns:1.3fr .7fr; }
 }
@@ -220,3 +252,196 @@ footer { display:flex; justify-content:space-between; gap:18px; color:var(--mute
 /* V2.2: author-supplied Figure 3. Maintain intrinsic aspect ratio without letterboxing. */
 .newtown-visual { width:100%; height:auto !important; aspect-ratio:auto !important; padding:0 !important; margin:0; overflow:visible; background:transparent; }
 .newtown-visual img { display:block; width:100%; height:auto !important; max-width:100%; object-fit:contain; padding:0 !important; margin:0; background:transparent; }
+
+
+/* Cat Oracle: a quiet invitation with a clear Columbia-blue action. */
+.cat-oracle-invite { margin:19px 0 0; }
+.sidebar-oracle { width:100%; text-align:center; }
+.sidebar-oracle-heading { display:flex; justify-content:center; align-items:center; gap:7px; font-size:12px; font-weight:500; line-height:1.5; color:var(--ink); }
+.sidebar-oracle-heading svg { width:19px; height:19px; color:var(--accent); flex:none; }
+.cat-oracle-trigger { appearance:none; display:inline-flex; justify-content:center; align-items:center; min-height:34px; margin:9px 0 0; padding:7px 17px; border:1px solid var(--accent); border-radius:3px; background:var(--accent); color:#fff; font-size:12px; font-weight:600; line-height:1.35; cursor:pointer; transition:background .15s, box-shadow .15s; }
+.sidebar-oracle .cat-oracle-trigger { min-width:110px; max-width:100%; }
+.cat-oracle-trigger:hover { background:#143E75; border-color:#143E75; box-shadow:0 2px 10px rgba(29,79,145,.14); }
+.cat-oracle-trigger:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.cat-oracle-dialog { position:fixed; width:min(430px,calc(100vw - 28px)); max-width:calc(100vw - 28px); max-height:calc(100dvh - 24px); margin:auto; padding:0; border:1px solid #E5E5E5; border-radius:4px; color:var(--ink); background:#FFF; box-shadow:0 28px 85px rgba(17,27,37,.18); overflow:auto; }
+.cat-oracle-dialog::backdrop { background:rgba(20,26,35,.47); }
+.cat-oracle-panel { text-align:center; padding:22px 35px 26px; }
+.cat-oracle-close { position:absolute; right:16px; top:10px; z-index:2; background:none; border:0; color:var(--meta); font-size:26px; line-height:1; padding:6px; cursor:pointer; }
+.cat-oracle-close:hover { color:var(--ink); }
+.cat-oracle-art { width:170px; height:143px; margin:0 auto 4px; }
+.cat-oracle-art svg { width:100%; height:100%; overflow:visible; }
+.cat-oracle-dialog h2 { color:var(--ink); margin:0; font-size:22px; font-weight:500; line-height:1.25; letter-spacing:-.035em; }
+.cat-oracle-description { margin:7px 0 17px; min-height:20px; color:var(--meta); font-size:12.5px; line-height:1.6; }
+.cat-oracle-card-space { height:148px; perspective:900px; }
+.cat-oracle-card { position:relative; height:100%; width:100%; transform-style:preserve-3d; transition:transform .7s cubic-bezier(.25,.7,.15,1); }
+.cat-oracle-card.is-revealed { transform:rotateY(180deg); }
+.cat-oracle-card-back, .cat-oracle-card-front { position:absolute; inset:0; border:1px solid #E7E7E7; background:#FFF; display:flex; flex-direction:column; align-items:center; justify-content:center; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+.cat-oracle-card-back { gap:9px; background:#FCFDFE; }
+.oracle-back-symbol { font-size:29px; line-height:1; color:var(--accent); font-weight:400; }
+.oracle-back-caption { color:var(--muted); font-size:11.5px; line-height:1.5; }
+.cat-oracle-card-front { padding:17px 18px; transform:rotateY(180deg); }
+.cat-oracle-keyword { margin:0 0 9px; color:var(--muted); font-size:12px; font-weight:500; line-height:1.4; }
+.cat-oracle-message { margin:0; max-width:318px; color:var(--ink); font-size:18px; font-weight:500; line-height:1.5; letter-spacing:-.025em; }
+.cat-oracle-redraw { margin-top:21px; padding:10px 22px; border:1px solid var(--accent); border-radius:3px; color:#FFF; background:var(--accent); font-size:12.5px; font-weight:600; cursor:pointer; min-width:170px; min-height:42px; transition:background .15s, box-shadow .15s; }
+.cat-oracle-redraw:hover:not(:disabled) { background:#143E75; border-color:#143E75; box-shadow:0 3px 12px rgba(29,79,145,.16); }
+.cat-oracle-redraw:disabled { cursor:default; color:#6883A6; border-color:#DFE7F0; background:#EFF4F9; box-shadow:none; }
+
+/* The wand floats and performs one full rotation; the cat does not hold it. */
+.oracle-floating-wand { transform-box:fill-box; transform-origin:center; }
+.oracle-spark { opacity:0; transform-box:fill-box; transform-origin:center; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-floating-wand { animation:oracle-wand-turn 1.55s cubic-bezier(.4,.1,.4,.95) 1 both; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-cat-body { animation:oracle-cat-bob .85s ease-in-out 2; transform-origin:95px 120px; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-spark { animation:oracle-magic-glimmer .95s ease-out 2; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-spark-b { animation-delay:.13s; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-spark-c { animation-delay:.31s; }
+.cat-oracle-dialog[data-phase="casting"] .oracle-spark-d { animation-delay:.21s; }
+@keyframes oracle-wand-turn { 0% {transform:rotate(0deg) scale(.9); opacity:.5;} 15% {opacity:1;} 100% {transform:rotate(360deg) scale(1); opacity:1;} }
+@keyframes oracle-cat-bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-2.5px) } }
+@keyframes oracle-magic-glimmer { 0% { opacity:0; transform:translateY(5px) scale(.4) rotate(-15deg) } 42% { opacity:1; transform:translateY(-5px) scale(1.12) rotate(6deg) } 90%,100% { opacity:0; transform:translateY(-11px) scale(.65) rotate(17deg) } }
+.cat-oracle-dialog[data-phase="revealed"] .oracle-spark-a { opacity:.55; transform:scale(.72); }
+@media(max-width:640px) {
+  .cat-oracle-trigger { font-size:12.5px; }
+  .cat-oracle-panel { padding:19px 23px 23px; }
+  .cat-oracle-art { width:151px; height:127px; }
+  .cat-oracle-dialog h2 { font-size:21px; }
+  .cat-oracle-card-space { height:135px; }
+  .cat-oracle-message { font-size:17px; }
+  .cat-oracle-redraw { margin-top:18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cat-oracle-dialog .oracle-floating-wand,.cat-oracle-dialog .oracle-cat-body,.cat-oracle-dialog .oracle-spark { animation:none!important; }
+  .cat-oracle-card { transition:none!important; }
+}
+
+
+/* V2.6: International Engagement, author-supplied UNDP photograph and official SDG evidence. */
+.engagement-context { margin:0 0 14px 80px; max-width:800px; color:var(--meta); font-size:13.2px; line-height:1.67; }
+.engagement-figure { margin:0; min-width:0; }
+.engagement-figure > a { display:block; line-height:0; }
+.engagement-figure img { width:100%; height:auto; display:block; object-fit:contain; background:#FFF; }
+.engagement-figure figcaption { margin-top:7px; color:var(--muted); font-size:11.5px; line-height:1.5; }
+.engagement-figure figcaption a { font-size:inherit; }
+.engagement-figure figcaption strong { font-weight:500; }
+.engagement-media-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); align-items:start; gap:19px; max-width:805px; margin:15px 0 20px; }
+.engagement-media-pair .engagement-photo img { aspect-ratio:454/384; object-fit:cover; }
+.engagement-media-pair .engagement-booklet img { aspect-ratio:1348/953; object-fit:contain; }
+.engagement-brief-grid { display:grid; grid-template-columns:minmax(0,1fr) 190px; align-items:start; gap:18px; max-width:805px; }
+.engagement-blue-cover { max-width:190px; }
+.engagement-blue-cover img { max-width:190px; }
+.engagement-text strong { font-weight:500; }
+@media(max-width:880px) { .engagement-context { margin-left:0; } }
+@media(max-width:640px) {
+  .engagement-context { font-size:13px; margin-bottom:11px; }
+  .engagement-media-pair { grid-template-columns:1fr; gap:14px; margin:13px 0 22px; }
+  .engagement-media-pair .engagement-photo { max-width:440px; }
+  .engagement-brief-grid { grid-template-columns:1fr; gap:14px; }
+  .engagement-blue-cover { max-width:210px; }
+  .engagement-blue-cover img { max-width:210px; }
+}
+
+
+/* V2.7: selected honors photographs and a concise, evidence-backed SDG policy account. */
+.award-feature-grid { display:grid; grid-template-columns:minmax(0,1fr) 152px; gap:20px; max-width:780px; align-items:start; }
+.award-visual { margin:0; width:152px; min-width:0; }
+.award-visual figcaption { color:var(--muted); font-size:11.3px; line-height:1.5; margin-top:6px; }
+.award-visual figcaption a { font-size:inherit; }
+.award-photo-button,.award-net-photo-link { display:block; width:152px; height:175px; overflow:hidden; padding:0; border:0; border-radius:0; line-height:0; cursor:pointer; background:#F7F8FA; }
+.award-photo-button img,.award-net-photo-link img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 49%; }
+.award-photo-button:hover img { opacity:.88; }
+.engagement-text p:not(.engagement-title) { margin-bottom:9px; }
+.engagement-brief-copy p:last-of-type { margin-bottom:10px; }
+.engagement-text .sdg-text { font-weight:500; color:var(--ink); }
+.credit-page-button { font-size:12.5px; font-weight:500; }
+.cover-credit-button { padding:0; width:100%; height:auto; cursor:zoom-in; border:0; background:transparent; line-height:0; display:block; }
+.cover-credit-button img { width:100%; height:auto; display:block; }
+@media(max-width:640px){
+ .award-feature-grid { grid-template-columns:1fr; gap:11px; }
+ .award-visual { width:152px; }
+ .award-featured { padding-bottom:15px; }
+ .engagement-text p:not(.engagement-title) { margin-bottom:8px; }
+}
+
+
+/* V2.9: trophy photograph first, then two genuine landscape photo slots awaiting originals. */
+.honors-media-strip { margin:14px 0 6px 80px; max-width:810px; display:grid; grid-template-columns:158px minmax(0,1fr); gap:22px; align-items:start; }
+.honors-trophy { margin:0; width:158px; min-width:0; }
+.honors-trophy-photo { padding:0; width:158px; height:207px; background:#F7F7F7; overflow:hidden; cursor:zoom-in; }
+.honors-trophy-photo img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 46%; }
+.honors-trophy figcaption { margin-top:7px; font-size:11px; line-height:1.5; color:var(--muted); }
+.award-certificate-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.certificate-slot { min-width:0; }
+.certificate-placeholder { aspect-ratio:1.68; background:#F7F9FC; color:#5C6773; border:1px solid #E6EAF0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:12px; text-align:center; }
+.certificate-placeholder-title { font-size:11.7px; font-weight:500; color:var(--ink); line-height:1.5; }
+.certificate-placeholder-note { font-size:10.5px; line-height:1.5; color:var(--muted); }
+.certificate-caption { margin:7px 0 0; font-size:11px; line-height:1.55; color:var(--muted); }
+@media(max-width:880px) {
+ .honors-media-strip { margin-left:0; gap:16px; }
+ .sidebar-oracle { text-align:left; justify-self:start; width:auto; }
+ .sidebar-oracle-heading { justify-content:flex-start; }
+ .sidebar-oracle .cat-oracle-trigger { min-width:105px; }
+}
+@media(max-width:640px) {
+ .honors-media-strip { grid-template-columns:1fr; gap:16px; margin-top:13px; }
+ .honors-trophy { width:152px; }
+ .honors-trophy-photo { width:152px; height:188px; }
+ .award-certificate-slots { gap:11px; }
+ .certificate-placeholder { padding:8px 5px; gap:4px; }
+ .certificate-placeholder-title { font-size:10.3px; }
+ .certificate-placeholder-note { font-size:9.2px; }
+ .certificate-caption { font-size:10.3px; line-height:1.5; }
+}
+@media(max-width:350px) {
+ .award-certificate-slots { gap:8px; }
+ .certificate-placeholder-title { font-size:10px; }
+ .certificate-caption { font-size:10px; }
+}
+
+
+/* V3.0 refinement: quiet pill CTA and the official APFSD editorial photo. */
+.sidebar-oracle { margin-top:21px; }
+.sidebar-oracle-heading { flex-direction:column; justify-content:center; gap:7px; text-align:center; }
+.sidebar-oracle-heading svg { width:21px; height:21px; color:var(--accent); }
+.sidebar-oracle-heading span { max-width:158px; color:var(--meta); font-size:12px; font-weight:400; line-height:1.58; text-wrap:balance; }
+.sidebar-oracle .cat-oracle-trigger {
+    width:auto; min-width:88px; height:37px; min-height:37px; max-width:100%;
+    margin-top:12px; padding:7px 27px; border-radius:999px;
+    background:#1D4F91; border:1px solid #1D4F91; color:#fff;
+    font-size:12.5px; font-weight:500; letter-spacing:.01em;
+    box-shadow:0 4px 13px rgba(29,79,145,.11);
+    transition:background .17s ease,transform .17s ease,box-shadow .17s ease;
+}
+.sidebar-oracle .cat-oracle-trigger:hover { background:#245F9D; border-color:#245F9D; transform:translateY(-1px); box-shadow:0 7px 16px rgba(29,79,145,.15); }
+.sidebar-oracle .cat-oracle-trigger:active { transform:translateY(0); }
+/* Reveal only one actionable choice in the modal: Draw another one. */
+.cat-oracle-dialog:not([data-phase="revealed"]) .cat-oracle-redraw { visibility:hidden; pointer-events:none; }
+.cat-oracle-redraw { border-radius:999px; font-weight:500; box-shadow:0 3px 10px rgba(29,79,145,.10); }
+.engagement-intro { display:grid; grid-template-columns:minmax(0,1fr) 238px; gap:25px; align-items:start; max-width:805px; margin:0 0 17px 80px; }
+.engagement-intro .engagement-context { margin:0; max-width:none; font-size:13px; line-height:1.68; }
+.apfsd-intro-photo { margin:0; min-width:0; padding-top:3px; }
+.apfsd-intro-photo > a { display:block; overflow:hidden; background:#F5F7FA; }
+.apfsd-intro-photo img { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; display:block; }
+.apfsd-intro-photo figcaption { margin:6px 0 0; color:var(--muted); font-size:10.4px; line-height:1.5; }
+.apfsd-intro-photo figcaption a { font-size:inherit; }
+@media(max-width:880px) {
+  .sidebar-oracle { margin-top:0; }
+  .sidebar-oracle-heading { flex-direction:row; gap:6px; text-align:left; justify-content:flex-start; }
+  .sidebar-oracle-heading svg { width:17px; height:17px; }
+  .sidebar-oracle-heading span { max-width:190px; font-size:11.5px; text-wrap:initial; }
+  .sidebar-oracle .cat-oracle-trigger { margin-top:8px; }
+  .engagement-intro { margin-left:0; grid-template-columns:minmax(0,1fr) 225px; gap:19px; }
+}
+@media(max-width:640px) {
+  .engagement-intro { grid-template-columns:1fr; gap:12px; margin-bottom:18px; }
+  .engagement-intro .engagement-context { font-size:13px; }
+  .apfsd-intro-photo { padding-top:0; max-width:325px; }
+  .sidebar-oracle-heading { flex-direction:column; justify-content:center; text-align:center; }
+  .sidebar-oracle-heading svg { width:20px; height:20px; }
+  .sidebar-oracle-heading span { font-size:11.5px; max-width:165px; text-wrap:balance; }
+}
+@media(prefers-reduced-motion:reduce) { .sidebar-oracle .cat-oracle-trigger { transition:none; } }
+
+/* V3.1: concise organizer attribution; photo from official APFSD homepage screenshot */
+.timeline-row .award-organizer { font-size:12.5px; line-height:1.48; margin-top:1px; color:var(--meta); }
+
+
+.certificate-image {display:block;width:100%;} .certificate-image img {width:100%;height:auto;display:block;}
