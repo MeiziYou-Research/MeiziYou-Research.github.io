@@ -194,12 +194,9 @@
   redraw.addEventListener('click',beginCast);
   thanks.addEventListener('click',()=>{
     dialog.close();
+    trigger.style.visibility = 'hidden';
     returnTimer = window.setTimeout(()=>{
-      if(dialog.open) return;
-      dialog.showModal();
-      trigger.style.visibility = 'hidden';
-      dialog.dataset.phase = 'revealed';
-      thanks.focus();
+      trigger.style.visibility = '';
     },3000);
   });
   dialog.querySelector('.cat-oracle-close').addEventListener('click',()=>dialog.close());
