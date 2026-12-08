@@ -103,6 +103,8 @@
   const back = dialog.querySelector('.cat-oracle-card-back');
   const front = dialog.querySelector('.cat-oracle-card-front');
   const redraw = dialog.querySelector('.cat-oracle-redraw');
+  const thanks = dialog.querySelector('.cat-oracle-thanks');
+  let returnTimer;
   const wishes = [
     ['A little joy', 'May something lovely find you today.'],
     ['Good company', 'May kind people cross your path.'],
@@ -165,7 +167,8 @@
     dialog.dataset.phase = 'revealed';
     card.classList.add('is-revealed');
     redraw.disabled = false;
-    redraw.textContent = 'Draw another one';
+    redraw.textContent = 'Draw another wish';
+    thanks.disabled = false;
   };
   const beginCast = () => {
     clearTimeout(castTimer);
@@ -178,15 +181,27 @@
     back.setAttribute('aria-hidden','false');
     front.setAttribute('aria-hidden','true');
     redraw.disabled = true;
+    thanks.disabled = true;
     redraw.textContent = 'Making a little magic…';
     castTimer = window.setTimeout(reveal, prefersReducedMotion() ? 0 : 1900);
   };
   trigger.addEventListener('click', () => {
+    clearTimeout(returnTimer);
     if (!dialog.open) dialog.showModal();
     trigger.style.visibility = 'hidden';
     beginCast();
   });
   redraw.addEventListener('click',beginCast);
+  thanks.addEventListener('click',()=>{
+    dialog.close();
+    returnTimer = window.setTimeout(()=>{
+      if(dialog.open) return;
+      dialog.showModal();
+      trigger.style.visibility = 'hidden';
+      dialog.dataset.phase = 'revealed';
+      thanks.focus();
+    },3000);
+  });
   dialog.querySelector('.cat-oracle-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>{
