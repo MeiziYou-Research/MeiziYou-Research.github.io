@@ -461,3 +461,7 @@ footer { display:flex; justify-content:space-between; gap:18px; color:var(--mute
 .cat-oracle-actions .cat-oracle-redraw{min-width:0;min-height:36px;padding:6px 12px;background:transparent;border:0;border-radius:5px;box-shadow:none;color:var(--muted);font-size:12px;font-weight:400}
 .cat-oracle-actions .cat-oracle-redraw:hover:not(:disabled){background:transparent;border:0;box-shadow:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .cat-oracle-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+.mimi-paw{width:19px;height:19px;flex:none;color:#fff;margin-left:8px}
+.news-preview{position:relative;aspect-ratio:1138 / 568;margin-top:6px;overflow:hidden}
+.news-preview img{position:absolute;top:-6.338028%;left:0;width:100%;max-width:100%;height:auto;margin:0}
